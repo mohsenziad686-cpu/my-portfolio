@@ -1,0 +1,708 @@
+:root {
+    --main-color: #00d2ff;
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-light: #f4f4f4;
+    --transition: all 0.3s ease;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Global */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+/* الهيدر */
+.navbar { /* شريط التنقل */
+    position: fixed; /* ثابت أعلى الصفحة */
+    top: 0; /* بداية من أعلى */
+    left: 0; /* بداية من اليسار */
+    width: 100%; /* عرض كامل */
+    padding: 15px 28px; /* مسافة داخلية */
+    display: flex; /* ترتيب أفقي */
+    align-items: center; /* توسيط عمودي */
+    justify-content: space-between; /* توزيع العناصر */
+    background: rgba(15, 15, 15, 0.92); /* خلفية شفافة */
+    backdrop-filter: blur(10px); /* تأثير زجاجي */
+    -webkit-backdrop-filter: blur(10px); /* دعم سفاري */
+    border-bottom: 1px solid rgba(255,255,255,0.06); /* خط سفلي */
+    z-index: 1000; /* فوق العناصر */
+}
+
+/* اللوجو */
+.logo { /* كونتينر اللوجو */
+    display: flex; /* صورة + اسم */
+    align-items: center; /* توسيط */
+    gap: 10px; /* مسافة */
+}
+
+/* الصورة */
+.logo img { /* صورة المستخدم */
+    width: 42px; /* العرض */
+    height: 42px; /* الارتفاع */
+    border-radius: 50%; /* دائرة */
+    object-fit: cover; /* قص مناسب */
+    border: 2px solid var(--main-color); /* إطار */
+}
+
+/* الاسم */
+.logo span { /* اسم المستخدم */
+    color: white; /* أبيض */
+    font-size: 1.1rem; /* حجم */
+    font-weight: bold; /* سميك */
+}
+
+/* زر الثلاث شرط */
+.menu-btn { /* زر القائمة */
+    display: none; /* مخفي في الديسكتوب */
+    font-size: 24px; /* الحجم */
+    color: white; /* اللون */
+    cursor: pointer; /* شكل يد */
+}
+
+/* القائمة */
+.nav-links { /* المينيو */
+    display: flex; /* أفقي */
+    align-items: center; /* توسيط */
+    list-style: none; /* بدون نقاط */
+    gap: 22px; /* مسافة */
+}
+
+/* الروابط */
+.nav-links a { /* لينكات */
+    text-decoration: none; /* بدون خط */
+    color: #cfcfcf; /* رمادي */
+    transition: 0.3s; /* حركة */
+}
+
+/* عند المرور */
+.nav-links a:hover { /* hover */
+    color: var(--main-color); /* تغيير اللون */
+}
+
+/* منطقة الأزرار */
+.menu-auth { /* كونتينر login/signup */
+    display: flex; /* أفقي */
+    gap: 8px; /* مسافة */
+}
+
+/* زر عام */
+.menu-auth button { /* الأزرار */
+    padding: 8px 16px; /* مسافة داخلية */
+    border-radius: 20px; /* حواف */
+    cursor: pointer; /* يد */
+    transition: 0.3s; /* حركة */
+}
+
+/* زر login */
+.login-btn { /* زر الدخول */
+    background: transparent; /* شفاف */
+    border: 1px solid var(--main-color); /* إطار */
+    color: var(--main-color); /* لون النص */
+}
+
+/* hover login */
+.login-btn:hover { /* عند المرور */
+    background: var(--main-color); /* خلفية */
+    color: white; /* نص */
+}
+
+/* زر signup */
+.signup-btn { /* زر التسجيل */
+    background: var(--main-color); /* خلفية */
+    border: none; /* بدون حدود */
+    color: white; /* أبيض */
+}
+
+/* hover signup */
+.signup-btn:hover { /* عند المرور */
+    transform: translateY(-2px); /* رفع بسيط */
+    box-shadow: 0 8px 20px rgba(0,210,255,0.25); /* ظل */
+}
+
+/* النافذة */
+.modal { /* popup */
+    position: fixed; /* ثابت */
+    inset: 0; /* يغطي الشاشة */
+    background: rgba(0,0,0,0.72); /* خلفية سوداء */
+    display: none; /* مخفي */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    z-index: 2000; /* فوق الكل */
+}
+
+/* الصندوق */
+.modal-box { /* المحتوى */
+    width: 340px; /* العرض */
+    background: #1a1a1a; /* الخلفية */
+    padding: 28px; /* مسافة */
+    border-radius: 14px; /* حواف */
+    position: relative; /* للأزرار */
+}
+
+/* العنوان */
+.modal-box h2 { /* عنوان الفورم */
+    color: white; /* أبيض */
+    margin-bottom: 20px; /* مسافة */
+    text-align: center; /* توسيط */
+}
+
+/* الإغلاق */
+.close { /* علامة x */
+    position: absolute; /* تموضع */
+    right: 14px; /* يمين */
+    top: 8px; /* أعلى */
+    font-size: 22px; /* حجم */
+    color: white; /* أبيض */
+    cursor: pointer; /* يد */
+}
+
+/* الحقول */
+.modal-box input { /* input */
+    width: 100%; /* عرض كامل */
+    padding: 12px; /* مسافة */
+    margin-bottom: 14px; /* مسافة */
+    background: #222; /* خلفية */
+    border: 1px solid #333; /* حدود */
+    border-radius: 8px; /* حواف */
+    color: white; /* نص */
+    outline: none; /* إزالة الإطار */
+}
+
+/* focus */
+.modal-box input:focus { /* عند الكتابة */
+    border-color: var(--main-color); /* تغيير الحدود */
+}
+
+/* زر الإرسال */
+.modal-box button { /* submit */
+    width: 100%; /* عرض كامل */
+    padding: 12px; /* مسافة */
+    border: none; /* بدون حدود */
+    border-radius: 8px; /* حواف */
+    background: var(--main-color); /* لون */
+    color: white; /* أبيض */
+    cursor: pointer; /* يد */
+}
+
+/* الموبايل */
+@media (max-width: 768px) { /* للشاشات الصغيرة */
+
+    .menu-btn { /* زر القائمة */
+        display: block; /* إظهار */
+    }
+
+    .nav-links { /* القائمة */
+        position: absolute; /* فوق الصفحة */
+        top: 72px; /* تحت الهيدر */
+        right: 20px; /* يمين */
+        width: 230px; /* عرض */
+        padding: 18px; /* مسافة */
+        border-radius: 12px; /* حواف */
+        background: #161616; /* خلفية */
+        border: 1px solid rgba(255,255,255,0.06); /* حدود */
+        flex-direction: column; /* عمودي */
+        align-items: stretch; /* تمدد */
+        gap: 14px; /* مسافة */
+        display: none; /* مخفي */
+    }
+
+    .nav-links.active { /* عند الفتح */
+        display: flex; /* إظهار */
+    }
+
+    .menu-auth { /* الأزرار */
+        flex-direction: column; /* تحت بعض */
+    }
+
+    .menu-auth button { /* الأزرار */
+        width: 100%; /* عرض كامل */
+    }
+}
+/*================================home==============================*/
+/* سكشن البداية */
+.hero {
+    height: 100vh; /* شاشة كاملة */
+    display: flex; /* توسيط */
+    align-items: center; /* عمودي */
+    justify-content: center; /* أفقي */
+    text-align: center; /* نص في النص */
+    background: radial-gradient(circle at top, #1a1a1a, #0f0f0f); /* خلفية فخمة */
+    padding: 20px;
+}
+/* المحتوى */
+.hero-content {
+    max-width: 700px; /* عرض مناسب */
+}
+/* العنوان */
+.hero h1 {
+    font-size: 3rem; /* حجم كبير */
+    color: #fff; /* أبيض */
+    margin-bottom: 15px; /* مسافة */
+    animation: fadeUp 1s ease; /* حركة دخول */
+}
+/* الاسم المميز */
+.highlight {
+    color: var(--main-color); /* لون مميز */
+}
+/* النص */
+.hero p {
+    color: #bdbdbd; /* رمادي */
+    font-size: 1.1rem; /* حجم مناسب */
+    margin-bottom: 25px; /* مسافة */
+    animation: fadeUp 1.3s ease; /* حركة */
+}
+/* الأزرار */
+.hero-buttons {
+    display: flex; /* صف */
+    justify-content: center; /* توسيط */
+    gap: 15px; /* مسافة */
+    flex-wrap: wrap; /* للجوال */
+}
+/* زر أساسي */
+.btn {
+    padding: 12px 25px; /* حجم */
+    background: var(--main-color); /* لون */
+    color: #fff; /* نص */
+    text-decoration: none; /* بدون خط */
+    border-radius: 25px; /* شكل دائري */
+    transition: 0.3s; /* حركة */
+}
+/* hover */
+.btn:hover {
+    transform: translateY(-5px); /* رفع */
+    box-shadow: 0 10px 20px rgba(0,210,255,0.3); /* glow */
+}
+/* زر ثانوي */
+.btn-outline {
+    padding: 12px 25px; /* حجم */
+    border: 2px solid var(--main-color); /* إطار */
+    color: var(--main-color); /* لون */
+    text-decoration: none; /* بدون خط */
+    border-radius: 25px; /* شكل */
+    transition: 0.3s; /* حركة */
+}
+/* hover */
+.btn-outline:hover {
+    background: var(--main-color); /* خلفية */
+    color: #fff; /* نص */
+    transform: translateY(-5px); /* رفع */
+}
+/* أنيميشن */
+@keyframes fadeUp {
+    from {
+        opacity: 0; /* مخفي */
+        transform: translateY(30px); /* تحت */
+    }
+    to {
+        opacity: 1; /* ظاهر */
+        transform: translateY(0); /* مكانه */
+    }
+}
+/*==============================about==============================*/
+/* سكشن About */
+.about {
+    padding: 100px 20px; /* مسافة كبيرة */
+    background: #0f0f0f; /* خلفية داكنة */
+    text-align: center; /* توسيط */
+}
+/* الكونتينر */
+.about-container {
+    display: flex; /* ترتيب أفقي */
+    justify-content: center; /* توسيط */
+    align-items: center; /* محاذاة */
+    gap: 60px; /* مسافة بين الصورة والنص */
+    flex-wrap: wrap; /* للجوال */
+    max-width: 1000px; /* عرض */
+    margin: auto; /* توسيط */
+}
+/* الدائرة */
+.about-image {
+    width: 280px; /* عرض */
+    height: 280px; /* ارتفاع */
+    border-radius: 50%; /* دائرة */
+    overflow: hidden; /* منع خروج الصورة */
+    border: 4px solid var(--main-color); /* إطار */
+    box-shadow: 0 0 30px rgba(0,210,255,0.4); /* glow */
+    position: relative; /* effect */
+    animation: float 4s ease-in-out infinite; /* حركة خفيفة */
+}
+/* الصورة */
+.about-image img {
+    width: 100%; /* ملء */
+    height: 100%; /* ملء */
+    object-fit: cover; /* قص احترافي */
+}
+/* Glow متحرك */
+.about-image::before {
+    content: ""; /* عنصر وهمي */
+    position: absolute; /* فوق */
+    width: 100%; /* عرض */
+    height: 100%; /* ارتفاع */
+    top: 0;
+    left: 0;
+    background: radial-gradient(
+        circle,
+        transparent 40%,
+        rgba(0,210,255,0.25)
+    ); /* glow */
+    animation: pulse 3s infinite; /* نبض */
+}
+/* أنيميشن نبض */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 0.3; }
+    100% { transform: scale(1); opacity: 0.6; }
+}
+/* حركة float */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+/* النص */
+.about-text {
+    max-width: 450px; /* عرض النص */
+    text-align: left; /* محاذاة */
+    color: #ddd; /* لون رمادي */
+}
+/* العنوان */
+.about-text h3 {
+    color: #fff; /* أبيض */
+    margin-bottom: 15px; /* مسافة */
+}
+/* الفقرات */
+.about-text p {
+    margin-bottom: 12px; /* مسافة بين الفقرات */
+    line-height: 1.7; /* قراءة مريحة */
+    color: #bdbdbd; /* رمادي خفيف */
+}
+/* responsive */
+@media (max-width: 768px) {
+    .about-text {
+        text-align: center; /* توسيط في الموبايل */
+    }
+}
+
+
+
+/*==============================skills============================*/
+
+
+/* سكشن المهارات */
+.skills {
+    padding: 100px 20px; /* مسافة كبيرة */
+    background: #0f0f0f; /* خلفية داكنة */
+    text-align: center; /* توسيط العنوان */
+}
+/* كونتينر المهارات */
+.skills-container {
+    display: grid; /* Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* توزيع تلقائي */
+    gap: 25px; /* مسافة بين الكروت */
+    max-width: 1000px; /* عرض أقصى */
+    margin: auto; /* توسيط */
+}
+/* كارد المهارة */
+.skill-card {
+    background: rgba(255,255,255,0.03); /* شفافية خفيفة */
+    border: 1px solid rgba(255,255,255,0.06); /* حدود ناعمة */
+    padding: 30px; /* مسافة داخلية */
+    border-radius: 15px; /* حواف ناعمة */
+    transition: 0.4s ease; /* حركة ناعمة */
+    cursor: pointer; /* شكل يد */
+    position: relative; /* للـ effect */
+    overflow: hidden; /* منع خروج اللمعة */
+}
+/* hover */
+.skill-card:hover {
+    transform: translateY(-10px); /* رفع الكارد */
+    border-color: var(--main-color); /* تغيير لون */
+    box-shadow: 0 10px 25px rgba(0,210,255,0.2); /* glow */
+}
+/* الأيقونات */
+.skill-card i {
+    font-size: 3rem; /* حجم الأيقونة */
+    color: var(--main-color); /* اللون الأساسي */
+    margin-bottom: 10px; /* مسافة تحت */
+}
+/* النص */
+.skill-card h3 {
+    color: #fff; /* لون أبيض */
+    font-size: 1.1rem; /* حجم مناسب */
+}
+/* لمعة hover */
+.skill-card::before {
+    content: ""; /* عنصر وهمي */
+    position: absolute; /* داخل الكارد */
+    top: 0; /* بداية */
+    left: -100%; /* خارج الكارد */
+    width: 100%; /* عرض كامل */
+    height: 100%; /* ارتفاع كامل */
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(0,210,255,0.15),
+        transparent
+    ); /* لمعة */
+    transition: 0.6s ease; /* حركة ناعمة */
+}
+.skill-card:hover::before {
+    left: 100%; /* تحريك اللمعة */
+}
+/*=============================project==========================*/
+/* السكشن الرئيسي للمشاريع */
+.projects {
+    padding: 100px 20px; /* مسافة داخلية كبيرة فوق وتحت */
+    background: #0f0f0f; /* خلفية داكنة */
+    text-align: center; /* توسيط العنوان */
+}
+/* الحاوية اللي بتخفي الزيادة */
+.slider-wrapper {
+    max-width: 1100px; /* أقصى عرض */
+    margin: auto; /* توسيط */
+    overflow: hidden; /* إخفاء الكروت اللي برا */
+}
+/* الشريط اللي بيتحرك */
+.projects-track {
+    display: flex; /* ترتيب أفقي للكروت */
+    transition: transform 0.8s ease; /* حركة ناعمة */
+}
+/* الكارد الواحد */
+.project-item {
+    min-width: 100%; /* كل كارد ياخد شاشة كاملة */
+    background: rgba(255,255,255,0.03); /* شفافية خفيفة */
+    border-radius: 15px; /* حواف ناعمة */
+    overflow: hidden; /* منع الخروج */
+}
+/* صندوق صورة المشروع */
+.project-img {
+    height: 220px;
+    background: #333;
+    overflow: hidden;
+    display: block;
+}
+
+/* الصورة نفسها */
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* بيانات المشروع */
+.project-info {
+    padding: 20px; /* مسافة داخلية */
+}
+/* لينك المعاينة */
+.project-info a {
+    color: var(--main-color); /* لون مميز */
+    text-decoration: none; /* إزالة الخط */
+    font-weight: bold; /* خط سميك */
+}
+/*====================================contect=========================================*/
+/* سكشن التواصل بالكامل */
+.contact-section {
+    padding: 100px 20px; /* مسافة داخلية كبيرة فوق وتحت وجوانب */
+    background: #111; /* خلفية داكنة */
+    text-align: center; /* توسيط النص */
+}
+/* وصف تحت العنوان */
+.contact-desc {
+    color: #bdbdbd; /* لون رمادي للنص */
+    margin-top: 10px; /* مسافة فوق */
+    margin-bottom: 50px; /* مسافة تحت */
+}
+/* الحاوية الرئيسية للسكشن */
+.contact-container {
+    max-width: 1100px; /* أقصى عرض */
+    margin: auto; /* توسيط */
+    display: grid; /* استخدام grid layout */
+    grid-template-columns: 1fr 1fr; /* عمودين متساويين */
+    gap: 40px; /* مسافة بين العمودين */
+    align-items: start; /* محاذاة من فوق */
+}
+/* ========================= FORM SECTION ========================= */
+/* شكل الفورم */
+.contact-form {
+    background: rgba(255, 255, 255, 0.03); /* خلفية شفافة */
+    padding: 30px; /* مسافة داخلية */
+    border-radius: 15px; /* حواف دائرية */
+    border: 1px solid rgba(255, 255, 255, 0.06); /* حدود خفيفة */
+    backdrop-filter: blur(10px); /* blur للخلفية */
+    -webkit-backdrop-filter: blur(10px); /* دعم سفاري */
+}
+/* حقول الإدخال */
+.contact-form input,
+.contact-form textarea {
+    width: 100%; /* عرض كامل */
+    padding: 12px; /* مسافة داخلية */
+    margin-bottom: 15px; /* مسافة بين العناصر */
+    border-radius: 10px; /* حواف دائرية */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* حدود خفيفة */
+    background: #1a1a1a; /* خلفية غامقة */
+    color: #fff; /* لون النص */
+    outline: none; /* إزالة الحدود الزرقاء */
+    transition: 0.3s ease; /* حركة ناعمة */
+}
+/* عند التركيز على input */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--main-color); /* تغيير لون الحدود */
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); /* glow خفيف */
+}
+/* زر الإرسال */
+.contact-form button {
+    width: 100%; /* عرض كامل */
+    padding: 12px; /* مسافة داخلية */
+    background: var(--main-color); /* لون أساسي */
+    border: none; /* بدون حدود */
+    border-radius: 10px; /* حواف دائرية */
+    color: #fff; /* لون النص */
+    font-size: 1rem; /* حجم الخط */
+    cursor: pointer; /* شكل اليد */
+    transition: 0.3s ease; /* حركة ناعمة */
+}
+/* تأثير hover على الزر */
+.contact-form button:hover {
+    transform: translateY(-3px); /* يطلع لفوق */
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3); /* ظل */
+}
+/* ========================= INFO SECTION ========================= */
+/* جزء المعلومات */
+.contact-info {
+    text-align: left; /* محاذاة لليسار */
+    padding: 20px; /* مسافة داخلية */
+}
+/* عنوان داخل info */
+.contact-info h3 {
+    margin-bottom: 20px; /* مسافة تحت */
+}
+/* البريد الإلكتروني */
+.email {
+    margin-top: 20px; /* مسافة فوق */
+    color: #aaa; /* لون رمادي */
+}
+/* تعديل شكل أيقونات السوشيال */
+.contact-info .social-links a {
+    width: 50px; /* عرض الأيقونة */
+    height: 50px; /* ارتفاع الأيقونة */
+    border-radius: 12px; /* حواف دائرية */
+}
+/* =========================RESPONSIVE DESIGN========================= */
+/* للشاشات الصغيرة */
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr; /* عمود واحد بدل اثنين */
+        text-align: center; /* توسيط النص */
+    }
+    .contact-info {
+        text-align: center; /* توسيط info */
+    }
+}
+
+
+
+
+/* =========================FOOTER BUTTON LINKS========================= */
+.footer-btn {
+    display: inline-block; /* يخليه زي زرار */
+    padding: 10px 18px; /* مسافة داخلية */
+    margin: 6px 0; /* مسافة بين الأزرار */
+    color: #eaeaea; /* لون النص */
+    text-decoration: none; /* إزالة الخط */
+    border-radius: 10px; /* حواف دائرية */
+    background: rgba(255, 255, 255, 0.04); /* خلفية شفافة */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* border خفيف */
+    transition: all 0.35s ease; /* حركة ناعمة */
+    position: relative; /* عشان effect */
+    overflow: hidden; /* يخفي اللمعة */
+}
+/* =========================HOVER SHINE EFFECT========================= */
+.footer-btn::before {
+    content: ""; /* عنصر وهمي */
+    position: absolute; /* داخل الزر */
+    top: 0; /* من فوق */
+    left: -100%; /* خارج الزر */
+    width: 100%; /* عرض كامل */
+    height: 100%; /* ارتفاع كامل */
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(0, 210, 255, 0.25),
+        transparent
+    ); /* لمعة تمر */
+    transition: 0.5s ease; /* سرعة الحركة */
+}
+.footer-btn:hover::before {
+    left: 100%; /* تحريك اللمعة */
+}
+.footer-btn:hover {
+    transform: translateX(-5px); /* حركة لليسار */
+    border-color: var(--main-color); /* تغيير لون الحدود */
+    box-shadow: 0 0 18px rgba(0, 210, 255, 0.25); /* glow */
+    color: var(--main-color); /* تغيير لون النص */
+}
+/* =========================SOCIAL LINKS========================= */
+.social-links {
+    display: flex; /* صف أفقي */
+    gap: 12px; /* مسافة بين الأيقونات */
+    flex-wrap: wrap; /* يسمح بالنزول */
+    margin-top: 15px; /* مسافة فوق */
+}
+.social-links a {
+    width: 46px; /* عرض الأيقونة */
+    height: 46px; /* ارتفاع الأيقونة */
+    border-radius: 14px; /* زوايا دائرية */
+    background: rgba(255, 255, 255, 0.04); /* خلفية شفافة */
+    border: 1px solid rgba(255, 255, 255, 0.06); /* حدود خفيفة */
+    display: flex; /* توسيط */
+    align-items: center; /* وسط عمودي */
+    justify-content: center; /* وسط أفقي */
+    color: var(--text-light); /* لون الأيقونة */
+    text-decoration: none; /* إزالة الخط */
+    font-size: 1.15rem; /* حجم الأيقونة */
+    transition: all 0.3s ease; /* حركة ناعمة */
+}
+.social-links a:hover {
+    background: var(--main-color); /* لون عند hover */
+    color: #fff; /* لون أبيض */
+    transform: translateY(-5px); /* يطلع لفوق */
+    box-shadow: 0 8px 22px rgba(0, 210, 255, 0.25); /* ظل */
+}
+/* =========================FOOTER BOTTOM========================= */
+.footer-bottom {
+    max-width: 1150px; /* نفس عرض المحتوى */
+    margin: 45px auto 0; /* توسيط + مسافة فوق */
+    padding-top: 22px; /* مسافة داخلية فوق */
+    border-top: 1px solid rgba(255, 255, 255, 0.06); /* خط فاصل */
+    text-align: center; /* توسيط النص */
+    color: #8e8e8e; /* لون رمادي */
+    font-size: 0.92rem; /* حجم صغير */
+    position: relative; /* layering */
+    z-index: 2; /* فوق الخلفية */
+}
+/* =========================RESPONSIVE DESIGN========================= */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* عمود واحد */
+        gap: 35px; /* تقليل المسافة */
+        text-align: center; /* توسيط */
+    }
+    .footer-brand p {
+        max-width: 100%; /* عرض كامل */
+        margin: auto; /* توسيط */
+    }
+    .social-links {
+        justify-content: center; /* توسيط الأيقونات */
+    }
+}
